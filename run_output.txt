@@ -1,0 +1,169 @@
+N_SHOTS=20000 EPOCHS=40 MAX_ITER=50 alpha=0.75 BP-OSD=True
+
+code 72: 36 checks, 72 qubits, k = 12
+code 90: 45 checks, 90 qubits, k = 8
+code 108: 54 checks, 108 qubits, k = 8
+code 144: 72 checks, 144 qubits, k = 12
+
+=== TASK A: baselines on the [[72,12,6]] code ===
+p = 0.03
+  flooded        LER = 0.0505  [0.0475, 0.0536]   avg iterations 3.18
+  fixed          LER = 0.0362  [0.0337, 0.0388]   avg iterations 1.72
+  random         LER = 0.0359  [0.0334, 0.0386]   avg iterations 1.70
+  RBP            LER = 0.0354  [0.0329, 0.0381]   avg iterations 0.97
+p = 0.04
+  flooded        LER = 0.1070  [0.1027, 0.1113]   avg iterations 5.39
+  fixed          LER = 0.0854  [0.0816, 0.0894]   avg iterations 2.90
+  random         LER = 0.0866  [0.0828, 0.0906]   avg iterations 2.84
+  RBP            LER = 0.0833  [0.0795, 0.0872]   avg iterations 1.78
+p = 0.05
+  flooded        LER = 0.1856  [0.1803, 0.1910]   avg iterations 8.24
+  fixed          LER = 0.1608  [0.1558, 0.1660]   avg iterations 4.70
+  random         LER = 0.1601  [0.1551, 0.1653]   avg iterations 4.55
+  RBP            LER = 0.1578  [0.1528, 0.1629]   avg iterations 3.11
+p = 0.06
+  flooded        LER = 0.2824  [0.2763, 0.2887]   avg iterations 11.54
+  fixed          LER = 0.2552  [0.2493, 0.2613]   avg iterations 7.04
+  random         LER = 0.2535  [0.2475, 0.2596]   avg iterations 6.97
+  RBP            LER = 0.2494  [0.2435, 0.2554]   avg iterations 4.95
+p = 0.07
+  flooded        LER = 0.3860  [0.3792, 0.3927]   avg iterations 15.17
+  fixed          LER = 0.3579  [0.3512, 0.3645]   avg iterations 9.98
+  random         LER = 0.3587  [0.3521, 0.3654]   avg iterations 9.79
+  RBP            LER = 0.3580  [0.3514, 0.3647]   avg iterations 7.42
+
+=== TASK B: effect of the random order (30 seeds, p = 0.05) ===
+  shots where the order decides success: 2966 of 20000 (14.8%)
+  LER of a single fixed random order: min 0.1578, max 0.1630, mean 0.1608
+  best-of-30 orders (needs the true error, only a bound): 0.0854 [0.0817, 0.0894]
+  training shots mined: 72 -> 500, 90 -> 375, 108 -> 375
+
+=== TASK C: scheduler trained on the [[72,12,6]] code only ===
+    seed 11 epoch   5  validation reward +4.943  (best +4.943, plain RBP +3.875)
+    seed 11 epoch  10  validation reward +4.068  (best +4.943, plain RBP +3.875)
+    seed 11 epoch  15  validation reward +3.963  (best +4.943, plain RBP +3.875)
+    seed 11 epoch  20  validation reward +4.339  (best +4.943, plain RBP +3.875)
+    seed 11 epoch  25  validation reward +4.110  (best +4.943, plain RBP +3.875)
+    seed 11 epoch  30  validation reward +4.238  (best +4.943, plain RBP +3.875)
+    seed 11 epoch  35  validation reward +4.460  (best +4.943, plain RBP +3.875)
+    seed 11 epoch  40  validation reward +4.885  (best +4.943, plain RBP +3.875)
+    seed 22 epoch   5  validation reward +4.167  (best +4.167, plain RBP +3.875)
+    seed 22 epoch  10  validation reward +4.802  (best +4.802, plain RBP +3.875)
+    seed 22 epoch  15  validation reward +4.489  (best +4.802, plain RBP +3.875)
+    seed 22 epoch  20  validation reward +4.078  (best +4.802, plain RBP +3.875)
+    seed 22 epoch  25  validation reward +4.655  (best +4.802, plain RBP +3.875)
+    seed 22 epoch  30  validation reward +4.428  (best +4.802, plain RBP +3.875)
+    seed 22 epoch  35  validation reward +4.172  (best +4.802, plain RBP +3.875)
+    seed 22 epoch  40  validation reward +4.292  (best +4.802, plain RBP +3.875)
+    seed 33 epoch   5  validation reward +4.410  (best +4.410, plain RBP +3.875)
+    seed 33 epoch  10  validation reward +4.542  (best +4.542, plain RBP +3.875)
+    seed 33 epoch  15  validation reward +4.662  (best +4.662, plain RBP +3.875)
+    seed 33 epoch  20  validation reward +4.345  (best +4.662, plain RBP +3.875)
+    seed 33 epoch  25  validation reward +4.687  (best +4.687, plain RBP +3.875)
+    seed 33 epoch  30  validation reward +4.420  (best +4.687, plain RBP +3.875)
+    seed 33 epoch  35  validation reward +4.324  (best +4.687, plain RBP +3.875)
+    seed 33 epoch  40  validation reward +4.314  (best +4.687, plain RBP +3.875)
+
+=== TASK D: scheduler trained on a mixture of 72 + 90 + 108 ===
+    seed 11 epoch   5  validation reward +5.296  (best +5.296, plain RBP +3.873)
+    seed 11 epoch  10  validation reward +5.794  (best +5.794, plain RBP +3.873)
+    seed 11 epoch  15  validation reward +6.252  (best +6.252, plain RBP +3.873)
+    seed 11 epoch  20  validation reward +5.781  (best +6.252, plain RBP +3.873)
+    seed 11 epoch  25  validation reward +6.312  (best +6.312, plain RBP +3.873)
+    seed 11 epoch  30  validation reward +6.375  (best +6.375, plain RBP +3.873)
+    seed 11 epoch  35  validation reward +6.570  (best +6.570, plain RBP +3.873)
+    seed 11 epoch  40  validation reward +6.060  (best +6.570, plain RBP +3.873)
+    seed 22 epoch   5  validation reward +5.157  (best +5.157, plain RBP +3.873)
+    seed 22 epoch  10  validation reward +5.536  (best +5.536, plain RBP +3.873)
+    seed 22 epoch  15  validation reward +6.134  (best +6.134, plain RBP +3.873)
+    seed 22 epoch  20  validation reward +5.965  (best +6.134, plain RBP +3.873)
+    seed 22 epoch  25  validation reward +5.964  (best +6.134, plain RBP +3.873)
+    seed 22 epoch  30  validation reward +6.487  (best +6.487, plain RBP +3.873)
+    seed 22 epoch  35  validation reward +6.012  (best +6.487, plain RBP +3.873)
+    seed 22 epoch  40  validation reward +6.440  (best +6.487, plain RBP +3.873)
+    seed 33 epoch   5  validation reward +5.360  (best +5.360, plain RBP +3.873)
+    seed 33 epoch  10  validation reward +6.161  (best +6.161, plain RBP +3.873)
+    seed 33 epoch  15  validation reward +6.575  (best +6.575, plain RBP +3.873)
+    seed 33 epoch  20  validation reward +6.451  (best +6.575, plain RBP +3.873)
+    seed 33 epoch  25  validation reward +6.231  (best +6.575, plain RBP +3.873)
+    seed 33 epoch  30  validation reward +6.288  (best +6.575, plain RBP +3.873)
+    seed 33 epoch  35  validation reward +6.214  (best +6.575, plain RBP +3.873)
+    seed 33 epoch  40  validation reward +5.918  (best +6.575, plain RBP +3.873)
+
+  learned weights (mean +- std over seeds):
+    residual      +1.692 +- 0.060
+    unsatisfied   -0.233 +- 0.138
+    min1          -0.105 +- 0.111
+    margin        +0.703 +- 0.039
+    age           +0.465 +- 0.039
+    anti-visits   +0.389 +- 0.155
+    trap density  -0.381 +- 0.032
+
+=== TASK E: all codes at p = 0.05  (144 is unseen) ===
+code 72
+  flooded        LER = 0.1840  [0.1787, 0.1895]   avg iterations 8.35
+  fixed          LER = 0.1587  [0.1537, 0.1638]   avg iterations 4.75
+  random         LER = 0.1560  [0.1511, 0.1611]   avg iterations 4.67
+  RBP            LER = 0.1562  [0.1513, 0.1613]   avg iterations 3.16
+  RL single      LER = 0.1570  [0.1521, 0.1622]   avg iterations 2.77
+  RL multi       LER = 0.1598  [0.1548, 0.1649]   avg iterations 1.44
+  Rand x8        LER = 0.1540  [0.1491, 0.1591]   avg iterations 3.88
+  RBP x8         LER = 0.1522  [0.1473, 0.1573]   avg iterations 2.15
+  RL x8          LER = 0.1542  [0.1493, 0.1593]   avg iterations 1.10
+  OSD-0          LER = 0.1527  [0.1478, 0.1578]
+  OSD-CS7        LER = 0.1520  [0.1471, 0.1570]
+code 90
+  flooded        LER = 0.1184  [0.1140, 0.1230]   avg iterations 9.26
+  fixed          LER = 0.0977  [0.0936, 0.1018]   avg iterations 6.75
+  random         LER = 0.0956  [0.0916, 0.0998]   avg iterations 6.56
+  RBP            LER = 0.0908  [0.0869, 0.0949]   avg iterations 5.38
+  RL single      LER = 0.0873  [0.0835, 0.0913]   avg iterations 5.30
+  RL multi       LER = 0.0743  [0.0708, 0.0781]   avg iterations 4.40
+  Rand x8        LER = 0.0831  [0.0794, 0.0870]   avg iterations 5.97
+  RBP x8         LER = 0.0741  [0.0706, 0.0779]   avg iterations 4.48
+  RL x8          LER = 0.0525  [0.0495, 0.0557]   avg iterations 3.01
+  OSD-0          LER = 0.0659  [0.0625, 0.0694]
+  OSD-CS7        LER = 0.0452  [0.0424, 0.0482]
+code 108
+  flooded        LER = 0.1040  [0.0998, 0.1083]   avg iterations 9.11
+  fixed          LER = 0.0831  [0.0794, 0.0870]   avg iterations 6.31
+  random         LER = 0.0808  [0.0771, 0.0846]   avg iterations 6.17
+  RBP            LER = 0.0788  [0.0751, 0.0826]   avg iterations 5.14
+  RL single      LER = 0.0729  [0.0694, 0.0766]   avg iterations 4.93
+  RL multi       LER = 0.0631  [0.0599, 0.0666]   avg iterations 4.35
+  Rand x8        LER = 0.0709  [0.0674, 0.0745]   avg iterations 5.75
+  RBP x8         LER = 0.0633  [0.0600, 0.0668]   avg iterations 4.40
+  RL x8          LER = 0.0428  [0.0400, 0.0456]   avg iterations 3.31
+  OSD-0          LER = 0.0511  [0.0481, 0.0542]
+  OSD-CS7        LER = 0.0325  [0.0301, 0.0350]
+code 144*
+  flooded        LER = 0.1008  [0.0968, 0.1051]   avg iterations 9.46
+  fixed          LER = 0.0663  [0.0629, 0.0698]   avg iterations 5.67
+  random         LER = 0.0649  [0.0616, 0.0684]   avg iterations 5.50
+  RBP            LER = 0.0624  [0.0591, 0.0658]   avg iterations 4.55
+  RL single      LER = 0.0579  [0.0547, 0.0612]   avg iterations 4.22
+  RL multi       LER = 0.0500  [0.0471, 0.0532]   avg iterations 3.86
+  Rand x8        LER = 0.0563  [0.0532, 0.0596]   avg iterations 5.17
+  RBP x8         LER = 0.0506  [0.0476, 0.0537]   avg iterations 3.96
+  RL x8          LER = 0.0355  [0.0330, 0.0381]   avg iterations 3.14
+  OSD-0          LER = 0.0437  [0.0410, 0.0467]
+  OSD-CS7        LER = 0.0306  [0.0283, 0.0331]
+
+=== TASK E: other error rates on the unseen [[144,12,12]] code ===
+  p = 0.03  random 0.0036 | RBP 0.0032 | RL multi 0.0028 | Rand x8 0.0024 | RBP x8 0.0024 | RL x8 0.0013 | OSD-CS7 0.0014
+  p = 0.04  random 0.0203 | RBP 0.0192 | RL multi 0.0147 | Rand x8 0.0165 | RBP x8 0.0148 | RL x8 0.0094 | OSD-CS7 0.0082
+  p = 0.05  random 0.0633 | RBP 0.0604 | RL multi 0.0482 | Rand x8 0.0547 | RBP x8 0.0494 | RL x8 0.0332 | OSD-CS7 0.0295
+  p = 0.06  random 0.1474 | RBP 0.1431 | RL multi 0.1179 | Rand x8 0.1328 | RBP x8 0.1226 | RL x8 0.0893 | OSD-CS7 0.0799
+  p = 0.07  random 0.2752 | RBP 0.2691 | RL multi 0.2312 | Rand x8 0.2567 | RBP x8 0.2414 | RL x8 0.1873 | OSD-CS7 0.1693
+
+=== TASK E: which features matter? (switch one off, [[144,12,12]], p = 0.05) ===
+  all features on: LER = 0.0487
+  without residual     : LER = 0.0504   change +0.0018
+  without unsatisfied  : LER = 0.0496   change +0.0010
+  without min1         : LER = 0.0489   change +0.0002
+  without margin       : LER = 0.0549   change +0.0062
+  without age          : LER = 0.3790   change +0.3304
+  without anti-visits  : LER = 0.0492   change +0.0006
+  without trap density : LER = 0.0505   change +0.0018
+
+Done in 2559 s. Figure saved to results.png
